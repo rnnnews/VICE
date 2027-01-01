@@ -76,6 +76,61 @@
       -webkit-backdrop-filter: blur(22px) saturate(150%);
     }
 
+    /* Frosted glass surfaces across cards, grouped lists, and pills without glow halos */
+    .glass-card {
+      background: rgba(20, 20, 24, 0.62);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 20px;
+    }
+
+    .glass-inset {
+      background: rgba(28, 28, 32, 0.56);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+    }
+
+    .glass-pill {
+      background: rgba(34, 34, 39, 0.65);
+      backdrop-filter: blur(16px) saturate(145%);
+      -webkit-backdrop-filter: blur(16px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb-top {
+      position: absolute;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 115%;
+      height: 290px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(124, 28, 255, 0.24) 0%, rgba(124, 28, 255, 0.06) 55%, transparent 75%);
+      filter: blur(42px);
+    }
+
+    .ambient-orb-bottom {
+      position: absolute;
+      bottom: -120px;
+      right: -20%;
+      width: 85%;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(124, 28, 255, 0.14) 0%, transparent 72%);
+      filter: blur(48px);
+    }
+
     /* Desktop subtle framing without glow */
     .app-shell {
       width: 100%;
@@ -106,14 +161,18 @@
     }
 
     .flat-card {
-      background: var(--vice-card);
-      border: 1px solid var(--vice-border);
-      border-radius: 18px;
+      background: rgba(20, 20, 24, 0.62);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 20px;
     }
 
     .flat-row {
-      background: var(--vice-card-elevated);
-      border: 1px solid var(--vice-border);
+      background: rgba(28, 28, 32, 0.56);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 14px;
     }
 
@@ -202,29 +261,29 @@
   </style>
 </head>
 <body>
-  <!-- Splash Screen (centered SVG wordmark matching uploaded image 2 on full-bleed #7C1CFF) -->
+  <!-- Ambient frosted mesh behind #000000 canvas so backdrop-filter blur reads naturally -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb-top"></div>
+    <div class="ambient-orb-bottom"></div>
+  </div>
+
+  <!-- Splash Screen (exact bracketed VICE emblem matching uploaded photo on full-bleed #7C1CFF) -->
   <div id="splash-screen" aria-hidden="true">
-    <svg width="240" height="72" viewBox="0 0 240 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VICE">
-      <path d="M12 12H27.5L40 46.5L52.5 12H68L48.6 60H31.4L12 12Z" fill="#0B0B0F"/>
-      <path d="M80 12H95.5V60H80V12Z" fill="#0B0B0F"/>
-      <path d="M137 11C150.2 11 159.4 16.4 163.6 26.2H147.2C144.8 22.3 141.4 20.5 136.8 20.5C128.8 20.5 123.6 26.7 123.6 36C123.6 45.3 128.8 51.5 136.8 51.5C141.4 51.5 144.8 49.7 147.2 45.8H163.6C159.4 55.6 150.2 61 137 61C119.3 61 108 49.9 108 36C108 22.1 119.3 11 137 11Z" fill="#0B0B0F"/>
-      <path d="M176 12H228V23.8H191.5V30.4H224V41.6H191.5V48.2H228V60H176V12Z" fill="#0B0B0F"/>
-    </svg>
+    <svg width="260" height="260" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VICE">
+      <rect width="512" height="512" fill="#7C1CFF"/>
+      <path d="M104 298C118 358 164 401 226 413L237 363C196 355 166 326 156 285L104 298Z" fill="#000000"/>
+      <path d="M408 214C394 154 348 111 286 99L275 149C316 157 346 186 356 227L408 214Z" fill="#000000"/>
+      <path d="M141 215H176L194 278L212 215H247L211 314H177L141 215Z" fill="#000000"/>
+      <path d="M254 215H284V314H254V215Z" fill="#000000"/>
+  <!-- Splash Screen (clean minimal black VICE wordmark on #7C1CFF; bracketed icon stays strictly as app icon) -->
+  <div id="splash-screen" aria-hidden="true">
+    <span class="font-avenir-heavy text-[54px] leading-none text-black select-none tracking-[-0.04em]">VICE</span>
   </div>
 
   <!-- Main App Shell -->
-  <div class="app-shell" id="app-shell">
+  <div class="app-shell relative z-10" id="app-shell">
     <!-- Top Bar with real backdrop blur & Avenir Heavy wordmark -->
-    <header class="sticky top-0 z-30 glass-bar border-b border-viceLine px-4 py-3 flex items-center justify-between">
-      <button
-        id="btn-menu"
-        type="button"
-        aria-label="Открыть меню"
-        class="w-10 h-10 rounded-xl flex flex-col items-center justify-center gap-1.5 active:bg-white/10 transition-colors"
-      >
-        <span class="w-5 h-[2px] bg-viceInk rounded-full"></span>
-        <span class="w-5 h-[2px] bg-viceInk rounded-full"></span>
-        <span class="w-5 h-[2px] bg-viceInk rounded-full"></span>
+    <header class="sticky top-0 z-30 glass-bar border-b border-white/[0.08] px-4 py-3 flex items-center justify-between">
       </button>
 
       <!-- Brand Logo in Avenir Heavy -->
@@ -242,13 +301,13 @@
       <!-- TAB 1: HOME -->
       <section id="tab-home" class="space-y-3">
         <!-- Primary Wide Hero Block -->
-        <article class="flat-card p-4 space-y-4">
+        <article class="glass-card p-4 space-y-4">
           <div class="flex items-start justify-between gap-3">
             <div>
               <p class="text-[11px] font-medium uppercase tracking-wider text-viceMuted">Текущий тариф · 5 890 тг/мес</p>
               <h1 class="text-[36px] leading-none font-extrabold text-vicePurple tracking-tight mt-1 uppercase">PREMIER</h1>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#7C1CFF]/15 text-vicePurple border border-[#7C1CFF]/30">
+            <span class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold text-vicePurple">
               Активен
             </span>
           </div>
@@ -259,7 +318,7 @@
               <span>Расход трафика</span>
               <span class="font-semibold text-viceInk">1/3</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-black overflow-hidden border border-viceLine" role="progressbar" aria-valuenow="33.3" aria-valuemin="0" aria-valuemax="100">
+            <div class="w-full h-2.5 rounded-full bg-black/75 overflow-hidden border border-white/[0.08]" role="progressbar" aria-valuenow="33.3" aria-valuemin="0" aria-valuemax="100">
               <div class="h-full bg-vicePurple rounded-full transition-all duration-300" style="width: 33.33%;"></div>
             </div>
             <div class="flex justify-between text-[11px] text-viceMuted tabular-nums">
@@ -270,7 +329,7 @@
           </div>
 
           <!-- Bottom Tariff Row: 30 GB & Автопродление with checkmark -->
-          <div class="pt-3 border-t border-viceLine flex items-center justify-between gap-3">
+          <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
             <div class="flex items-baseline gap-2 tabular-nums">
               <span class="text-2xl font-bold text-viceInk">30 GB</span>
               <span class="text-xs text-viceMuted">остаток</span>
@@ -279,7 +338,7 @@
             <button
               id="autopay-toggle-hero"
               type="button"
-              class="flex items-center gap-2 px-3 py-2 rounded-xl border border-viceLine bg-[#161618] text-xs font-medium text-viceInk active:bg-white/10 transition-colors"
+              class="glass-pill flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-viceInk active:bg-white/10 transition-colors"
               aria-pressed="true"
             >
               <span>Автопродление</span>
@@ -292,7 +351,7 @@
 
         <!-- Compact Metrics Strip -->
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="openInfoSheet('Минуты', 'Доступно 600 минут на номера всех операторов РК. Внутри сети VICE Mobile — безлимит.')" class="flat-card p-3.5 text-left active:bg-white/5 transition-colors tabular-nums">
+          <button type="button" onclick="openInfoSheet('Минуты', 'Доступно 600 минут на номера всех операторов РК. Внутри сети VICE Mobile — безлимит.')" class="glass-card p-3.5 text-left active:bg-white/5 transition-colors tabular-nums">
             <div class="flex items-center justify-between">
               <span class="text-[11px] text-viceMuted font-medium">Минуты</span>
               <span class="text-[11px] text-viceMuted">РК</span>
@@ -301,7 +360,7 @@
             <p class="text-[11px] text-viceMuted mt-0.5">из 900 мин</p>
           </button>
 
-          <button type="button" onclick="openInfoSheet('SMS', 'Пакет сообщений обновляется вместе с тарифом Premier 2 числа каждого месяца.')" class="flat-card p-3.5 text-left active:bg-white/5 transition-colors tabular-nums">
+          <button type="button" onclick="openInfoSheet('SMS', 'Пакет сообщений обновляется вместе с тарифом Premier 2 числа каждого месяца.')" class="glass-card p-3.5 text-left active:bg-white/5 transition-colors tabular-nums">
             <div class="flex items-center justify-between">
               <span class="text-[11px] text-viceMuted font-medium">SMS</span>
               <span class="text-[11px] text-viceMuted">Пакет</span>
@@ -312,7 +371,7 @@
         </div>
 
         <!-- Balance & SIM Status Block -->
-        <article class="flat-card p-4 space-y-3">
+        <article class="glass-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-3">
             <div class="tabular-nums">
               <p class="text-[11px] text-viceMuted font-medium">+7 (707) 589-01-42 · eSIM активна</p>
@@ -326,14 +385,14 @@
               Пополнить
             </button>
           </div>
-          <div class="pt-2.5 border-t border-viceLine flex items-center justify-between text-xs text-viceMuted tabular-nums">
+          <div class="pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs text-viceMuted tabular-nums">
             <span>Следующее списание Premier</span>
             <span class="text-viceInk font-medium">5 890 тг</span>
           </div>
         </article>
 
         <!-- Quick Line Toggles -->
-        <article class="flat-card p-3.5 space-y-2">
+        <article class="glass-card p-3.5 space-y-2">
           <div class="flex items-center justify-between px-0.5">
             <h2 class="text-xs font-semibold uppercase tracking-wider text-viceMuted">Параметры линии</h2>
             <span class="text-[11px] text-viceMuted">LTE / 5G</span>
@@ -344,7 +403,7 @@
               id="toggle-roaming"
               type="button"
               onclick="toggleLineOption('roaming')"
-              class="flat-row px-3 py-2.5 flex items-center justify-between text-left active:bg-white/5"
+              class="glass-inset px-3 py-2.5 flex items-center justify-between text-left active:bg-white/5"
             >
               <div>
                 <p class="text-xs font-semibold text-viceInk">Роуминг</p>
@@ -357,7 +416,7 @@
               id="toggle-volte"
               type="button"
               onclick="toggleLineOption('volte')"
-              class="flat-row px-3 py-2.5 flex items-center justify-between text-left active:bg-white/5"
+              class="glass-inset px-3 py-2.5 flex items-center justify-between text-left active:bg-white/5"
             >
               <div>
                 <p class="text-xs font-semibold text-viceInk">VoLTE</p>
@@ -367,34 +426,34 @@
             </button>
           </div>
         </article>
+
+        <!-- Grouped Recent Activity (realistic carrier ledger) -->
+        <article class="glass-card divide-y divide-white/[0.07] overflow-hidden">
+          <div class="px-4 py-2.5 flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-viceMuted">Последние операции</span>
+            <span class="text-[11px] text-viceMuted">Январь</span>
+          </div>
+          <div class="px-4 py-3 flex items-center justify-between text-xs tabular-nums">
+            <div>
+              <p class="font-medium text-viceInk">Продление тарифа Premier</p>
+              <p class="text-[11px] text-viceMuted">2 янв · Автоплатёж</p>
+            </div>
+            <span class="font-semibold text-viceInk">−5 890 ₸</span>
+          </div>
+          <div class="px-4 py-3 flex items-center justify-between text-xs tabular-nums">
+            <div>
+              <p class="font-medium text-viceInk">Пополнение счёта</p>
+              <p class="text-[11px] text-viceMuted">1 янв · Карта •• 4819</p>
+            </div>
+            <span class="font-semibold text-emerald-400">+13 310 ₸</span>
+          </div>
+        </article>
       </section>
 
       <!-- TAB 2: MARKET (Offline placeholder) -->
       <section id="tab-market" class="hidden">
-        <div class="flat-card p-7 text-center space-y-4 mt-4">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-[#161618] border border-viceLine flex items-center justify-center text-viceInk">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 1l22 22"/>
-              <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
-              <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
-              <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
-              <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-              <line x1="12" y1="20" x2="12.01" y2="20"/>
-            </svg>
-          </div>
-          <div class="space-y-1">
-            <h2 class="text-base font-bold text-viceInk">Нет соединения с интернетом</h2>
-            <p class="text-xs text-viceMuted leading-relaxed">
-              Маркет VICE Mobile недоступен в офлайн-режиме. Проверьте подключение к сети и повторите запрос.
-            </p>
-          </div>
-          <button
-            id="btn-retry-market"
-            type="button"
-            class="px-5 py-2.5 rounded-xl bg-viceInk text-viceDark text-xs font-semibold active:opacity-85 transition-opacity"
-          >
-            Повторить
+        <div class="glass-card p-7 text-center space-y-4 mt-4">
+          <div class="w-12 h-12 mx-auto rounded-2xl glass-inset flex items-center justify-center text-viceInk">
           </button>
           <p id="market-retry-status" class="text-xs text-viceMuted min-h-[16px]"></p>
         </div>
@@ -424,57 +483,57 @@
             <p class="text-[11px] text-viceMuted mt-0.5">Списание 5 890 тг за 24 часа до конца периода</p>
           </div>
           <button
+            id="btn-retry-market"
+            type="button"
+            class="glass-pill px-5 py-2.5 rounded-xl text-viceInk text-xs font-semibold active:bg-white/10 transition-colors"
+          >
+            Повторить
+          </button>
+          <p id="market-retry-status" class="text-xs text-viceMuted min-h-[16px]"></p>
+        </div>
+      </section>
+
+      <!-- TAB 3: ACCOUNT / SERVICES -->
+      <section id="tab-profile" class="hidden space-y-3">
+        <article class="glass-card p-4 space-y-2.5 tabular-nums">
+          <div class="flex items-center gap-3 pb-2 border-b border-white/[0.08]">
+            <div class="w-11 h-11 rounded-xl overflow-hidden border border-white/10 shrink-0" title="Иконка приложения VICE Mobile">
+              <svg width="44" height="44" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="512" height="512" fill="#7C1CFF"/>
+                <path d="M104 298C118 358 164 401 226 413L237 363C196 355 166 326 156 285L104 298Z" fill="#000000"/>
+                <path d="M408 214C394 154 348 111 286 99L275 149C316 157 346 186 356 227L408 214Z" fill="#000000"/>
+                <path d="M141 215H176L194 278L212 215H247L211 314H177L141 215Z" fill="#000000"/>
+                <path d="M254 215H284V314H254V215Z" fill="#000000"/>
+                <path d="M349 213C368 213 383 221 392 234L368 252C363 245 357 242 349 242C335 242 326 251 326 264.5C326 278 335 287 349 287C357 287 363 284 368 277L392 295C383 308 368 316 349 316C316 316 295 295 295 264.5C295 234 316 213 349 213Z" fill="#000000"/>
+                <path d="M400 215H461V242H430V252H457V276H430V287H462V314H400V215Z" fill="#000000"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-viceInk">+7 (707) 589-01-42</p>
+              <p class="text-[11px] text-viceMuted">eSIM · Слот 1 · Активен</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span class="text-xs text-viceMuted">Тариф</span>
+            <span class="text-xs font-semibold text-vicePurple">Premier · 5 890 тг/мес</span>
+          </div>
+        </article>
+
+        <article class="glass-card p-4 flex items-center justify-between gap-3">
+          <div class="tabular-nums">
+            <p class="text-xs font-semibold text-viceInk">Автопродление тарифа</p>
+            <p class="text-[11px] text-viceMuted mt-0.5">Списание 5 890 тг за 24 часа до конца периода</p>
+          </div>
+          <button
             id="autopay-toggle-profile"
             type="button"
-            class="px-3 py-2 rounded-xl border border-viceLine bg-[#161618] text-xs font-semibold text-viceInk shrink-0"
+            class="glass-pill px-3 py-2 rounded-xl text-xs font-semibold text-viceInk shrink-0"
           >
             Включено ✓
           </button>
         </article>
 
-        <article class="flat-card divide-y divide-viceLine overflow-hidden">
-          <button type="button" onclick="openDrawerSection('about')" class="w-full px-4 py-3.5 text-left text-xs font-medium text-viceInk flex items-center justify-between active:bg-white/5">
-            <span>О VICE Mobile</span>
-            <span class="text-viceMuted">›</span>
-          </button>
-          <button type="button" onclick="openDrawerSection('faq')" class="w-full px-4 py-3.5 text-left text-xs font-medium text-viceInk flex items-center justify-between active:bg-white/5">
-            <span>FAQ</span>
-            <span class="text-viceMuted">›</span>
-          </button>
-          <button type="button" onclick="openDrawerSection('tariffs')" class="w-full px-4 py-3.5 text-left text-xs font-medium text-viceInk flex items-center justify-between active:bg-white/5">
-            <span>Тарифы</span>
-            <span class="text-viceMuted">›</span>
-          </button>
-          <button type="button" onclick="openDrawerSection('support')" class="w-full px-4 py-3.5 text-left text-xs font-medium text-viceInk flex items-center justify-between active:bg-white/5">
-            <span>Поддержка и настройки</span>
-            <span class="text-viceMuted">›</span>
-          </button>
-        </article>
-      </section>
-    </main>
-
-    <!-- Bottom Navigation Bar (3 tabs with crisp inline SVG icons, no emojis) -->
-    <nav class="fixed sm:absolute bottom-0 left-0 right-0 z-30 glass-bar border-t border-viceLine px-2 py-2 grid grid-cols-3 gap-1" aria-label="Навигация">
-      <button type="button" data-tab="home" class="nav-tab py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-vicePurple font-semibold text-[11px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
-        </svg>
-        <span>Главная</span>
-      </button>
-      <button type="button" data-tab="market" class="nav-tab py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-viceMuted font-medium text-[11px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 7h12l-1 13H7L6 7z"/>
-          <path d="M9 7a3 3 0 0 1 6 0"/>
-        </svg>
-        <span>Маркет</span>
-      </button>
-      <button type="button" data-tab="profile" class="nav-tab py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-viceMuted font-medium text-[11px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 20a8 8 0 0 1 16 0"/>
-        </svg>
-        <span>Аккаунт</span>
-      </button>
+        <article class="glass-card divide-y divide-white/[0.07] overflow-hidden">
     </nav>
   </div>
 
@@ -482,11 +541,15 @@
   <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside id="drawer-panel" class="drawer-panel" aria-label="Меню VICE Mobile">
     <div class="p-5 bg-vicePurple flex items-center gap-3.5 border-b border-black/15">
-      <div class="w-12 h-12 rounded-2xl bg-vicePurple border border-black/20 flex items-center justify-center shrink-0">
-        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 14C11.5 21 10 27 10 32C10 37 11.5 43 16 50" stroke="#0B0B0F" stroke-width="4.5" stroke-linecap="square"/>
-          <path d="M48 14C52.5 21 54 27 54 32C54 37 52.5 43 48 50" stroke="#0B0B0F" stroke-width="4.5" stroke-linecap="square"/>
-          <text x="32" y="38" text-anchor="middle" fill="#0B0B0F" font-family="Avenir Next, sans-serif" font-weight="900" font-size="15">VICE</text>
+      <div class="w-12 h-12 rounded-2xl overflow-hidden border border-black/20 shrink-0">
+        <svg width="48" height="48" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="512" height="512" fill="#7C1CFF"/>
+          <path d="M104 298C118 358 164 401 226 413L237 363C196 355 166 326 156 285L104 298Z" fill="#000000"/>
+          <path d="M408 214C394 154 348 111 286 99L275 149C316 157 346 186 356 227L408 214Z" fill="#000000"/>
+          <path d="M141 215H176L194 278L212 215H247L211 314H177L141 215Z" fill="#000000"/>
+          <path d="M254 215H284V314H254V215Z" fill="#000000"/>
+          <path d="M349 213C368 213 383 221 392 234L368 252C363 245 357 242 349 242C335 242 326 251 326 264.5C326 278 335 287 349 287C357 287 363 284 368 277L392 295C383 308 368 316 349 316C316 316 295 295 295 264.5C295 234 316 213 349 213Z" fill="#000000"/>
+          <path d="M400 215H461V242H430V252H457V276H430V287H462V314H400V215Z" fill="#000000"/>
         </svg>
       </div>
       <div class="tabular-nums">
@@ -507,11 +570,8 @@
       </button>
       <button type="button" onclick="openDrawerSection('support')" class="w-full px-3.5 py-3 rounded-xl text-left text-sm font-medium text-viceInk hover:bg-white/5">
         Поддержка и настройки
-      </button>
-    </div>
-
-    <div class="p-4 border-t border-viceLine">
-      <button type="button" onclick="closeDrawer()" class="w-full py-2.5 rounded-xl bg-[#161618] border border-viceLine text-xs font-semibold text-viceInk">
+    <div class="p-4 border-t border-white/[0.08]">
+      <button type="button" onclick="closeDrawer()" class="glass-inset w-full py-2.5 rounded-xl text-xs font-semibold text-viceInk">
         Закрыть
       </button>
     </div>
@@ -522,7 +582,7 @@
   <div id="sheet-panel" class="sheet-panel p-5 space-y-4" role="dialog" aria-modal="true">
     <div class="flex items-center justify-between">
       <h3 id="sheet-title" class="text-base font-bold text-viceInk">Раздел</h3>
-      <button type="button" onclick="closeSheet()" class="px-3 py-1 rounded-full bg-[#161618] border border-viceLine text-xs font-semibold text-viceInk">
+      <button type="button" onclick="closeSheet()" class="glass-pill px-3 py-1 rounded-full text-xs font-semibold text-viceInk">
         Готово
       </button>
     </div>
@@ -530,18 +590,27 @@
   </div>
 
   <script>
-    // Silent PWA manifest & apple-touch-icon setup (no visible install button)
+    // Silent PWA manifest & apple-touch-icon setup using the bracketed VICE emblem from the uploaded photo
     (function setupPwaAssets() {
       try {
         const svgIcon = encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
-            '<rect width="512" height="512" rx="112" fill="#7C1CFF"/>' +
-            '<path d="M128 112C88 176 76 216 76 256C76 296 88 336 128 400" stroke="#0B0B0F" stroke-width="34" fill="none" stroke-linecap="square"/>' +
-            '<path d="M384 112C424 176 436 216 436 256C436 296 424 336 384 400" stroke="#0B0B0F" stroke-width="34" fill="none" stroke-linecap="square"/>' +
-            '<text x="256" y="294" text-anchor="middle" fill="#0B0B0F" font-family="Avenir Next, sans-serif" font-weight="900" font-size="112">VICE</text>' +
+            '<rect width="512" height="512" fill="#7C1CFF"/>' +
+            '<path d="M104 298C118 358 164 401 226 413L237 363C196 355 166 326 156 285L104 298Z" fill="#000000"/>' +
+            '<path d="M408 214C394 154 348 111 286 99L275 149C316 157 346 186 356 227L408 214Z" fill="#000000"/>' +
+            '<path d="M141 215H176L194 278L212 215H247L211 314H177L141 215Z" fill="#000000"/>' +
+            '<path d="M254 215H284V314H254V215Z" fill="#000000"/>' +
+            '<path d="M349 213C368 213 383 221 392 234L368 252C363 245 357 242 349 242C335 242 326 251 326 264.5C326 278 335 287 349 287C357 287 363 284 368 277L392 295C383 308 368 316 349 316C316 316 295 295 295 264.5C295 234 316 213 349 213Z" fill="#000000"/>' +
+            '<path d="M400 215H461V242H430V252H457V276H430V287H462V314H400V215Z" fill="#000000"/>' +
           '</svg>'
         );
         const iconUri = 'data:image/svg+xml,' + svgIcon;
+
+        const favicon = document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.type = 'image/svg+xml';
+        favicon.href = iconUri;
+        document.head.appendChild(favicon);
 
         const appleLink = document.createElement('link');
         appleLink.rel = 'apple-touch-icon';
